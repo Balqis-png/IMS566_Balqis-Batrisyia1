@@ -1,0 +1,86 @@
+
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="StudentHub student and course management system">
+    <title>Students | StudentHub</title>
+    <link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+    <link href="assets/css/style.css" rel="stylesheet">
+    <script>
+      (() => {
+        const saved = localStorage.getItem('studenthub-theme');
+        if (saved) document.documentElement.setAttribute('data-theme', saved);
+      })();
+    </script>
+</head>
+<body>
+<div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+        <a class="brand" href="dashboard.html">
+            <span class="brand-mark"><i class="bi bi-mortarboard-fill"></i></span>
+            <span>Student<span class="brand-light">Hub</span></span>
+        </a>
+        <div class="sidebar-label">MAIN MENU</div>
+        <nav class="side-nav">
+            <a class="" href="dashboard.html"><i class="bi bi-grid-1x2"></i><span>Dashboard</span></a>
+            <a class="active" href="students.html"><i class="bi bi-people"></i><span>Students</span></a>
+            <a class="" href="courses.html"><i class="bi bi-journal-bookmark"></i><span>Courses</span></a>
+        </nav>
+        <div class="sidebar-bottom">
+            <div class="sidebar-label">PREFERENCES</div>
+            <button class="side-link theme-toggle" type="button" id="themeToggle"><i class="bi bi-moon-stars"></i><span>Dark mode</span></button>
+            <a class="side-link" href="logout.html"><i class="bi bi-box-arrow-left"></i><span>Log out</span></a>
+            <div class="sidebar-user">
+                <div class="avatar"><span class="initial"></span></div>
+                <div class="user-meta"><strong><span id="fullname"></span></strong><small>Administrator</small></div>
+            </div>
+        </div>
+    </aside>
+
+    <main class="main-area">
+        <header class="topbar">
+            <button class="mobile-menu" id="mobileMenu" aria-label="Open navigation"><i class="bi bi-list"></i></button>
+            <div>
+                <div class="topbar-eyebrow">STUDENT MANAGEMENT</div>
+                <h1>Students</h1>
+            </div>
+            <div class="topbar-right">
+                <span class="date-label"><i class="bi bi-calendar3"></i> <span id="date"></span></span>
+                <div class="avatar avatar-small"><span class="initial"></span></div>
+            </div>
+        </header>
+        <section class="page-content">
+            <div id="message"></div>
+
+<div class="content-heading"><div><h2>Student records</h2><p class="muted">Add, update, search and manage student information.</p></div><a class="btn btn-primary" href="students.html?action=add"><i class="bi bi-plus-lg me-2"></i>Add student</a></div>
+<div id="editor" hidden>
+<div class="panel form-panel"><div class="panel-heading"><div><h3 id="editorTitle"></h3><p class="muted">Fields marked with * are required.</p></div><a class="btn btn-light btn-sm" href="students.html">Back to list</a></div>
+<form method="post" class="row g-3"><input type="hidden" name="action" value=""><input type="hidden" name="id" value="">
+<div class="col-md-6"><label class="form-label">Student ID *</label><input class="form-control" name="student_no" required value="" placeholder="e.g. 20260001"></div>
+<div class="col-md-6"><label class="form-label">Full name *</label><input class="form-control" name="full_name" required value="" placeholder="Student full name"></div>
+<div class="col-md-6"><label class="form-label">Email address *</label><input class="form-control" type="email" name="email" required value="" placeholder="student@example.com"></div>
+<div class="col-md-6"><label class="form-label">Programme *</label><input class="form-control" name="programme" required value="" placeholder="e.g. Information Management"></div>
+<div class="col-md-6"><label class="form-label">Year of study</label><select class="form-select" name="year_of_study"><option value="1">Year 1</option><option value="2">Year 2</option><option value="3">Year 3</option><option value="4">Year 4</option></select></div>
+<div class="col-md-6"><label class="form-label">Status</label><select class="form-select" name="status"><option >Active</option><option >Inactive</option></select></div>
+<div class="col-12 form-actions"><button class="btn btn-primary" type="submit">Save student</button><a class="btn btn-light" href="students.html">Cancel</a></div></form></div>
+</div><div id="listing">
+<div class="panel"><div class="list-toolbar"><form method="get" class="search-form"><i class="bi bi-search"></i><input type="search" name="search" value="" placeholder="Search students..."><button class="btn btn-light btn-sm" type="submit">Search</button></form><span class="muted small"><span id="count"></span> record(s) found</span></div>
+<div class="table-responsive"><table class="table app-table align-middle"><thead><tr><th>Student</th><th>Student ID</th><th>Email</th><th>Programme</th><th>Year</th><th>Status</th><th class="text-end">Actions</th></tr></thead><tbody>
+
+
+</tbody></table></div></div>
+</div>
+
+        </section>
+        <footer class="footer">© <span id="year"></span> StudentHub. Student Management System.</footer>
+    </main>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
+<script src="assets/js/static.js"></script><script src="assets/js/app.js"></script>
+</body>
+</html>
